@@ -1,18 +1,19 @@
 name: Release
 
-# Pushing a tag such as v0.1.0 builds every package and attaches them to a draft release.
+# Pushing a tag such as v0.1.0 builds the packages and attaches them to a draft release.
 on:
   push:
     tags: ['v*']
+
+permissions:
+  contents: read
 
 jobs:
   package:
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +31,6 @@ jobs:
           path: |
             release/*.exe
             release/*.zip
-            release/*.dmg
             release/*.AppImage
             release/*.deb
 
@@ -49,3 +49,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
+
+  # macOS runners can be unavailable for a long time, so they add their packages afterwards
+  # instead of holding up everyone else.
+  macos:
+    needs: draft
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+      - run: gh release upload "$TAG" release/*.dmg release/*.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
