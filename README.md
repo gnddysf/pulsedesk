@@ -1,5 +1,8 @@
 # PulseDesk
 
+[![Downloads](https://img.shields.io/github/downloads/gnddysf/pulsedesk/total?color=8b3dff)](https://github.com/gnddysf/pulsedesk/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/gnddysf/pulsedesk?color=2f7bff)](https://github.com/gnddysf/pulsedesk/releases/latest)
+
 Your desktop, moving to whatever your computer is playing. PulseDesk listens to the system's sound
 output and draws light around the edges and in the middle of your desktop, in front of the wallpaper
 and behind your icons and windows.
