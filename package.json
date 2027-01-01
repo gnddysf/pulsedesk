@@ -4,6 +4,11 @@
   "version": "0.1.0",
   "description": "Real-time, system-audio-reactive visual effects for your desktop.",
   "license": "MIT",
+  "homepage": "https://github.com/gnddysf/pulsedesk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gnddysf/pulsedesk.git"
+  },
   "author": "PulseDesk contributors",
   "private": true,
   "type": "module",
