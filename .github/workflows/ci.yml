@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+        if: runner.os == 'Linux'
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Hosted runners have no sound card, so the system-audio suite skips itself there.
+      - name: End-to-end tests
+        if: runner.os == 'Windows'
+        run: |
+          npx install-electron
+          npx vitest run --config vitest.e2e.config.ts

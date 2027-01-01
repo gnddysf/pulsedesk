@@ -1,0 +1,45 @@
+{
+  "name": "pulsedesk",
+  "productName": "PulseDesk",
+  "version": "0.1.0",
+  "description": "Real-time, system-audio-reactive visual effects for your desktop.",
+  "license": "MIT",
+  "author": "PulseDesk contributors",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "electron-vite build && vitest run --config vitest.e2e.config.ts",
+    "dist": "electron-vite build && electron-builder --publish never"
+  },
+  "dependencies": {
+    "koffi": "^3.6.0"
+  }
+}

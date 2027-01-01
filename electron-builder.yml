@@ -1,0 +1,36 @@
+appId: io.github.pulsedesk
+productName: PulseDesk
+directories:
+  output: release
+# koffi, the only native dependency, ships prebuilt binaries.
+npmRebuild: false
+files:
+  - out/**
+  - package.json
+electronLanguages: [en-US, tr]
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  onlyLoadAppFromAsar: true
+win:
+  target: [nsis, zip]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  # Removes the "start with Windows" entry, which would otherwise outlive the app.
+  include: build/installer.nsh
+mac:
+  target: [dmg, zip]
+  category: public.app-category.entertainment
+  # No Apple certificate yet: ad-hoc signature, users must approve the first launch.
+  identity: '-'
+  extendInfo:
+    NSMicrophoneUsageDescription: PulseDesk reads the audio input you select to drive its visual effects.
+linux:
+  target: [AppImage, deb]
+  category: AudioVideo
+  # Wayland does not let apps position or raise overlays, so run through XWayland.
+  executableArgs: [--ozone-platform=x11]
+  maintainer: PulseDesk contributors
+  synopsis: System-audio-reactive visual effects for your desktop
