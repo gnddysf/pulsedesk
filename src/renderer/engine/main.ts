@@ -51,7 +51,8 @@ async function start() {
   window.pulse.reportStatus('starting', '')
 
   let track: MediaStreamTrack | null = null
-  const context = new AudioContext({ latencyHint: 'interactive' })
+  // Nothing is ever played, so do not open (or depend on) an output device.
+  const context = new AudioContext({ latencyHint: 'interactive', sinkId: { type: 'none' } })
   try {
     const analyser = new AnalyserNode(context, { fftSize: FFT_SIZE, smoothingTimeConstant: 0 })
     if (testSignal) {

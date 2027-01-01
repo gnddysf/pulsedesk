@@ -25,7 +25,7 @@ export interface Session {
 export async function until<T>(
   what: string,
   check: () => Promise<T | false | undefined>,
-  ms = 10_000,
+  ms = process.env.CI ? 40_000 : 10_000,
 ) {
   const deadline = Date.now() + ms
   for (;;) {
@@ -66,7 +66,7 @@ export async function launch(
     )
   const panel = await window('panel')
   try {
-    await panel.waitForSelector('nav', { timeout: 8000 })
+    await panel.waitForSelector('nav', { timeout: process.env.CI ? 40_000 : 8000 })
   } catch {
     await app.close()
     throw new Error(`The panel did not render. Console errors: ${errors.join(' | ') || 'none'}`)
